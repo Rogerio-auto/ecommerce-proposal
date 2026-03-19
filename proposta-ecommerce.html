@@ -5,8 +5,8 @@
   ║  Arquivo: proposta-ecommerce.html                            ║
   ║                                                              ║
   ║  ✏️  CAMPOS PARA PERSONALIZAR ANTES DE APRESENTAR:           ║
-  ║  1. "[Seu Nome]"       → seu nome completo (2 ocorrências)  ║
-  ║  2. "(XX) XXXXX-XXXX" → seu número de WhatsApp              ║
+  ║  1. "[Seu Nome]"         → seu nome completo (2 ocorr.)     ║
+  ║  2. "(XX) XXXXX-XXXX"   → seu número de WhatsApp            ║
   ║  3. "seuemail@email.com" → seu e-mail de contato            ║
   ╚══════════════════════════════════════════════════════════════╝
 -->
@@ -1291,15 +1291,153 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
 
 .guarantee-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
 
-/* ===== SLIDE 9 — CTA ===== */
-#slide-9 {
+/* ===== SLIDE 8 — CUSTO MENSAL ===== */
+#slide-8-costs { background: var(--bg-primary); }
+
+.costs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  align-items: start;
+}
+
+.cost-table {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cost-table-header {
+  background: var(--bg-secondary);
+  padding: 14px 20px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-table-header span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cost-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.cost-row:last-child { border-bottom: none; }
+.cost-row:hover { background: var(--bg-secondary); }
+
+.cost-row-item { display: flex; flex-direction: column; gap: 2px; }
+.cost-row-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.cost-row-desc { font-size: 11.5px; color: var(--text-muted); }
+
+.cost-row-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cost-row-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.badge-required { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+.badge-optional { background: rgba(160,160,160,0.1); color: var(--text-muted); border: 1px solid var(--border-light); }
+.badge-variable { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+
+.cost-summary-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cost-summary-total {
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cost-summary-total-label { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.cost-summary-total-value { font-size: 28px; font-weight: 900; color: var(--gold); line-height: 1; }
+.cost-summary-total-sub { font-size: 11px; color: var(--text-muted); }
+
+.cost-info-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cost-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.cost-info-list li .ci-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cost-note {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.cost-note strong { color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .costs-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== SLIDE 9 — GARANTIA ===== */
+/* ===== SLIDE 10 — CTA ===== */
+#slide-10 {
   background: var(--bg-primary);
   justify-content: center;
   align-items: center;
   text-align: center;
 }
 
-#slide-9::before {
+#slide-10::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1373,8 +1511,15 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
-  section { padding: 60px 24px; }
-  
+  section {
+    padding: 60px 24px;
+    min-height: auto;         /* allow section to grow naturally on mobile */
+    overflow: visible;         /* don't clip overflowing content */
+    justify-content: flex-start;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
   .about-grid { grid-template-columns: 1fr; gap: 32px; }
   
   .preview-layout { flex-direction: column; align-items: center; gap: 32px; }
@@ -1426,8 +1571,9 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
   <div class="dot" onclick="scrollToSection(4)" aria-label="Ir para Admin"><span class="dot-label">Dashboard</span></div>
   <div class="dot" onclick="scrollToSection(5)" aria-label="Ir para Cronograma"><span class="dot-label">Cronograma</span></div>
   <div class="dot" onclick="scrollToSection(6)" aria-label="Ir para Investimento"><span class="dot-label">Investimento</span></div>
-  <div class="dot" onclick="scrollToSection(7)" aria-label="Ir para Garantia"><span class="dot-label">Garantia</span></div>
-  <div class="dot" onclick="scrollToSection(8)" aria-label="Ir para CTA"><span class="dot-label">Próximos Passos</span></div>
+  <div class="dot" onclick="scrollToSection(7)" aria-label="Ir para Custos Mensais"><span class="dot-label">Custos Mensais</span></div>
+  <div class="dot" onclick="scrollToSection(8)" aria-label="Ir para Garantia"><span class="dot-label">Garantia</span></div>
+  <div class="dot" onclick="scrollToSection(9)" aria-label="Ir para CTA"><span class="dot-label">Próximos Passos</span></div>
 </nav>
 
 <!-- ==================== SLIDE 1 — CAPA ==================== -->
@@ -1842,6 +1988,13 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
         <div class="feature-item">
           <div class="feature-dot"></div>
           <div>
+            <h5>Banners Gerenciáveis pelo Admin</h5>
+            <p>Adicione, edite ou remova banners promocionais diretamente pelo painel admin — sem precisar de desenvolvedor.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot"></div>
+          <div>
             <h5>Mobile-First</h5>
             <p>Interface otimizada para celular — a maioria das compras vem do mobile.</p>
           </div>
@@ -2230,11 +2383,132 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
   </div>
 </section>
 
-<!-- ==================== SLIDE 8 — GARANTIA ==================== -->
+<!-- ==================== SLIDE 8 — CUSTO MENSAL ==================== -->
+<section id="slide-8-costs">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="label">08 · Simulação de Custo Mensal</p>
+      <h2>O que custa manter<br><span class="gold">a loja no ar</span></h2>
+      <div class="divider"></div>
+      <p style="font-size:15px;color:var(--text-secondary);max-width:600px;margin-top:12px;">
+        Após o go-live, estes são os custos recorrentes estimados para manter toda a infraestrutura funcionando — independentes do desenvolvimento.
+      </p>
+    </div>
+
+    <div class="costs-grid fade-up stagger-1">
+
+      <!-- Cost breakdown table -->
+      <div class="cost-table">
+        <div class="cost-table-header">
+          <span>Item</span>
+          <span>Estimativa</span>
+          <span>Tipo</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">🖥️ VPS / Hospedagem</span>
+            <span class="cost-row-desc">Servidor Linux dedicado (ex: DigitalOcean, Hostinger)</span>
+          </div>
+          <div class="cost-row-price">R$ 80–150<br><small style="font-size:10px;color:var(--text-muted);font-weight:400;">/mês</small></div>
+          <span class="cost-row-badge badge-required">Obrigatório</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">🌐 Domínio</span>
+            <span class="cost-row-desc">Registro anual (ex: .com.br, .com)</span>
+          </div>
+          <div class="cost-row-price">~R$ 5<br><small style="font-size:10px;color:var(--text-muted);font-weight:400;">/mês (anual)</small></div>
+          <span class="cost-row-badge badge-required">Obrigatório</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">🔒 SSL (HTTPS)</span>
+            <span class="cost-row-desc">Certificado Let's Encrypt — renovação automática</span>
+          </div>
+          <div class="cost-row-price">Gratuito</div>
+          <span class="cost-row-badge badge-required">Incluso</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">💳 Guru (Checkout)</span>
+            <span class="cost-row-desc">Taxa por transação aprovada (varia por plano)</span>
+          </div>
+          <div class="cost-row-price">% por venda</div>
+          <span class="cost-row-badge badge-variable">Variável</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">📧 E-mail Profissional</span>
+            <span class="cost-row-desc">Google Workspace ou similar (opcional)</span>
+          </div>
+          <div class="cost-row-price">R$ 25–50<br><small style="font-size:10px;color:var(--text-muted);font-weight:400;">/mês</small></div>
+          <span class="cost-row-badge badge-optional">Opcional</span>
+        </div>
+
+        <div class="cost-row">
+          <div class="cost-row-item">
+            <span class="cost-row-name">🔧 Manutenção Técnica</span>
+            <span class="cost-row-desc">Atualizações, melhorias e suporte contínuo</span>
+          </div>
+          <div class="cost-row-price">A partir de<br>R$ 400<small style="font-size:10px;color:var(--text-muted);font-weight:400;">/mês</small></div>
+          <span class="cost-row-badge badge-optional">Opcional</span>
+        </div>
+
+      </div>
+
+      <!-- Summary box -->
+      <div class="cost-summary-box">
+
+        <div class="cost-summary-total">
+          <div>
+            <div class="cost-summary-total-label">Custo base estimado</div>
+            <div class="cost-summary-total-sub">(sem manutenção)</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="cost-summary-total-value">R$ 85–155</div>
+            <div class="cost-summary-total-sub">/mês</div>
+          </div>
+        </div>
+
+        <ul class="cost-info-list">
+          <li>
+            <span class="ci-icon">✅</span>
+            <span>Hospedagem já inclui banco de dados, backups automáticos e monitoramento de uptime.</span>
+          </li>
+          <li>
+            <span class="ci-icon">✅</span>
+            <span>O certificado SSL é gratuito (Let's Encrypt) e renovado automaticamente pelo servidor.</span>
+          </li>
+          <li>
+            <span class="ci-icon">💡</span>
+            <span>A Guru não cobra mensalidade fixa — apenas uma taxa percentual sobre cada venda concluída.</span>
+          </li>
+          <li>
+            <span class="ci-icon">💡</span>
+            <span>O plano de manutenção mensal é totalmente opcional e pode ser contratado a qualquer momento após a entrega.</span>
+          </li>
+        </ul>
+
+        <div class="cost-note">
+          <strong>Comparativo:</strong> soluções prontas como Shopify custam a partir de <strong>US$ 39/mês</strong> (convertido à taxa do dia), além das taxas por transação, sem personalização e sem código-fonte. Com este projeto, você tem uma plataforma 100% sua.
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9 — GARANTIA ==================== -->
 <section id="slide-8">
   <div class="section-inner">
     <div class="fade-up">
-      <p class="label">08 · Garantia & Suporte</p>
+      <p class="label">09 · Garantia & Suporte</p>
       <h2>Você está em <span class="gold">boas mãos</span></h2>
       <div class="divider"></div>
     </div>
@@ -2281,11 +2555,11 @@ h3 { font-size: clamp(1.2rem, 2.5vw, 1.8rem); font-weight: 600; }
   </div>
 </section>
 
-<!-- ==================== SLIDE 9 — CTA ==================== -->
+<!-- ==================== SLIDE 10 — CTA ==================== -->
 <section id="slide-9">
   <div class="section-inner" style="text-align:center;">
     <div class="fade-up">
-      <p class="label">09 · Próximos Passos</p>
+      <p class="label">10 · Próximos Passos</p>
       <h2 style="font-size:clamp(2rem,5vw,3.5rem);">Vamos <span class="gold">começar?</span> 🚀</h2>
       <div class="divider" style="margin:20px auto;"></div>
       <p style="font-size:16px;color:var(--text-secondary);max-width:500px;margin:0 auto 40px;">
@@ -2409,21 +2683,46 @@ if (chartArea) {
 }
 
 // ===== TOUCH SWIPE NAVIGATION =====
+// On mobile sections grow beyond 100vh, so we only trigger navigation when:
+// 1. The swipe is fast and large (intentional, not casual scrolling)
+// 2. The user is already at the boundary of the current section
 let touchStartY = 0;
-let touchEndY = 0;
+let touchStartTime = 0;
 
 document.addEventListener('touchstart', e => {
   touchStartY = e.changedTouches[0].screenY;
+  touchStartTime = Date.now();
 }, { passive: true });
 
 document.addEventListener('touchend', e => {
-  touchEndY = e.changedTouches[0].screenY;
-  const diff = touchStartY - touchEndY;
-  if (Math.abs(diff) > 60) {
-    const current = Array.from(dots).findIndex(d => d.classList.contains('active'));
-    if (diff > 0) {
+  const touchEndY = e.changedTouches[0].screenY;
+  const diff = touchStartY - touchEndY;         // positive = swipe up (go next)
+  const elapsed = Date.now() - touchStartTime;  // ms
+
+  // Require a meaningful swipe distance and a minimum velocity
+  const THRESHOLD = 160;   // px — larger than before so casual scrolls don't trigger
+  const MIN_VELOCITY = 0.45; // px/ms — must be a deliberate, fast swipe
+  const velocity = elapsed > 0 ? Math.abs(diff) / elapsed : 0;
+
+  if (Math.abs(diff) < THRESHOLD || velocity < MIN_VELOCITY) return;
+
+  const scrollY = window.scrollY;
+  const winH = window.innerHeight;
+  const current = Array.from(dots).findIndex(d => d.classList.contains('active'));
+  if (current < 0) return;
+
+  const currentSection = sections[current];
+  const secTop = Math.round(currentSection.getBoundingClientRect().top + scrollY);
+  const secBottom = secTop + currentSection.offsetHeight;
+
+  if (diff > 0) {
+    // Swipe up → go to next section only if near the bottom of the current one
+    if (scrollY + winH >= secBottom - 80) {
       scrollToSection(Math.min(current + 1, sections.length - 1));
-    } else {
+    }
+  } else {
+    // Swipe down → go to previous section only if near the top of the current one
+    if (scrollY <= secTop + 80) {
       scrollToSection(Math.max(current - 1, 0));
     }
   }
